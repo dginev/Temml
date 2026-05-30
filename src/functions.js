@@ -26,6 +26,7 @@ import "./functions/hbox";
 import "./functions/horizBracket";
 import "./functions/html";
 import "./functions/includegraphics";
+import "./functions/intent";
 import "./functions/kern";
 import "./functions/label";
 import "./functions/lap";

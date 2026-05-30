@@ -2455,7 +2455,7 @@ var temml = (function () {
   const mediumNudge = "BCEGIMNOPQRSTXZlpqtwΓΘΞΣΦΩβεζθξρςφψϑϕϱ";
   const largeNudge = "AFJdfΔΛ";
 
-  const mathmlBuilder$a = (group, style) => {
+  const mathmlBuilder$b = (group, style) => {
     const accentNode$1 = group.isStretchy
       ? accentNode(group)
       : new MathNode("mo", [makeText(group.label, group.mode)]);
@@ -2590,7 +2590,7 @@ var temml = (function () {
         base
       };
     },
-    mathmlBuilder: mathmlBuilder$a
+    mathmlBuilder: mathmlBuilder$b
   });
 
   // Text-mode accents
@@ -2636,7 +2636,7 @@ var temml = (function () {
         }
       }
     },
-    mathmlBuilder: mathmlBuilder$a
+    mathmlBuilder: mathmlBuilder$b
   });
 
   defineFunction({
@@ -4512,7 +4512,7 @@ var temml = (function () {
     return glueNode
   };
 
-  const mathmlBuilder$9 = function(group, style) {
+  const mathmlBuilder$a = function(group, style) {
     const tbl = [];
     const numRows = group.body.length;
     const hlines = group.hLinesBeforeRow;
@@ -4932,7 +4932,7 @@ var temml = (function () {
       };
       return parseArray(context.parser, res, dCellStyle(context.envName));
     },
-    mathmlBuilder: mathmlBuilder$9
+    mathmlBuilder: mathmlBuilder$a
   });
 
   // The matrix environments of amsmath build on the array environment
@@ -5012,7 +5012,7 @@ var temml = (function () {
         }
         : res;
     },
-    mathmlBuilder: mathmlBuilder$9
+    mathmlBuilder: mathmlBuilder$a
   });
 
   defineEnvironment({
@@ -5032,7 +5032,7 @@ var temml = (function () {
       if (context.envName === "matrix") { return res}
       return bordermatrixParseTree(res, context.delimiters)
     },
-    mathmlBuilder: mathmlBuilder$9
+    mathmlBuilder: mathmlBuilder$a
   });
 
   defineEnvironment({
@@ -5046,7 +5046,7 @@ var temml = (function () {
       const res = parseArray(context.parser, payload, "script");
       return res;
     },
-    mathmlBuilder: mathmlBuilder$9
+    mathmlBuilder: mathmlBuilder$a
   });
 
   defineEnvironment({
@@ -5084,7 +5084,7 @@ var temml = (function () {
       }
       return res;
     },
-    mathmlBuilder: mathmlBuilder$9
+    mathmlBuilder: mathmlBuilder$a
   });
 
   // A cases environment (in amsmath.sty) is almost equivalent to
@@ -5114,7 +5114,7 @@ var temml = (function () {
         rightColor: undefined
       };
     },
-    mathmlBuilder: mathmlBuilder$9
+    mathmlBuilder: mathmlBuilder$a
   });
 
   // In the align environment, one uses ampersands, &, to specify number of
@@ -5128,7 +5128,7 @@ var temml = (function () {
       numArgs: 0
     },
     handler: alignedHandler,
-    mathmlBuilder: mathmlBuilder$9
+    mathmlBuilder: mathmlBuilder$a
   });
 
   // alignat environment is like an align environment, but one must explicitly
@@ -5140,7 +5140,7 @@ var temml = (function () {
       numArgs: 1
     },
     handler: alignedHandler,
-    mathmlBuilder: mathmlBuilder$9
+    mathmlBuilder: mathmlBuilder$a
   });
 
   // A gathered environment is like an array environment with one centered
@@ -5165,7 +5165,7 @@ var temml = (function () {
       };
       return parseArray(context.parser, res, "display");
     },
-    mathmlBuilder: mathmlBuilder$9
+    mathmlBuilder: mathmlBuilder$a
   });
 
   defineEnvironment({
@@ -5186,7 +5186,7 @@ var temml = (function () {
       };
       return parseArray(context.parser, res, "display");
     },
-    mathmlBuilder: mathmlBuilder$9
+    mathmlBuilder: mathmlBuilder$a
   });
 
   defineEnvironment({
@@ -5205,7 +5205,7 @@ var temml = (function () {
       };
       return parseArray(context.parser, res, "display");
     },
-    mathmlBuilder: mathmlBuilder$9
+    mathmlBuilder: mathmlBuilder$a
   });
 
   defineEnvironment({
@@ -5218,7 +5218,7 @@ var temml = (function () {
       validateAmsEnvironmentContext(context);
       return parseCD(context.parser);
     },
-    mathmlBuilder: mathmlBuilder$9
+    mathmlBuilder: mathmlBuilder$a
   });
 
   // Catch \hline outside array environment
@@ -5526,7 +5526,7 @@ var temml = (function () {
     return color
   };
 
-  const mathmlBuilder$8 = (group, style) => {
+  const mathmlBuilder$9 = (group, style) => {
     // In LaTeX, color is not supposed to change the spacing of any node.
     // So instead of wrapping the group in an <mstyle>, we apply
     // the color individually to each node and return a document fragment.
@@ -5568,7 +5568,7 @@ var temml = (function () {
         body: ordargument(body)
       }
     },
-    mathmlBuilder: mathmlBuilder$8
+    mathmlBuilder: mathmlBuilder$9
   });
 
   defineFunction({
@@ -5601,7 +5601,7 @@ var temml = (function () {
         body
       }
     },
-    mathmlBuilder: mathmlBuilder$8
+    mathmlBuilder: mathmlBuilder$9
   });
 
   defineFunction({
@@ -6364,7 +6364,7 @@ var temml = (function () {
 
   const boxTags = ["\\boxed", "\\fcolorbox", "\\colorbox"];
 
-  const mathmlBuilder$7 = (group, style) => {
+  const mathmlBuilder$8 = (group, style) => {
     const tag = boxTags.includes(group.label) ? "mrow" : "menclose";
     const node = new MathNode(tag, [buildGroup$1(group.body, style)]);
     switch (group.label) {
@@ -6466,7 +6466,7 @@ var temml = (function () {
         body
       };
     },
-    mathmlBuilder: mathmlBuilder$7
+    mathmlBuilder: mathmlBuilder$8
   });
 
   defineFunction({
@@ -6501,7 +6501,7 @@ var temml = (function () {
         body
       };
     },
-    mathmlBuilder: mathmlBuilder$7
+    mathmlBuilder: mathmlBuilder$8
   });
 
   defineFunction({
@@ -6538,7 +6538,7 @@ var temml = (function () {
         body
       };
     },
-    mathmlBuilder: mathmlBuilder$7
+    mathmlBuilder: mathmlBuilder$8
   });
 
   defineFunction({
@@ -6557,7 +6557,7 @@ var temml = (function () {
         body
       };
     },
-    mathmlBuilder: mathmlBuilder$7
+    mathmlBuilder: mathmlBuilder$8
   });
 
   defineFunction({
@@ -6576,7 +6576,7 @@ var temml = (function () {
         body
       };
     },
-    mathmlBuilder: mathmlBuilder$7
+    mathmlBuilder: mathmlBuilder$8
   });
 
 
@@ -6598,7 +6598,7 @@ var temml = (function () {
         body
       };
     },
-    mathmlBuilder: mathmlBuilder$7
+    mathmlBuilder: mathmlBuilder$8
   });
 
   // Environment delimiters. HTML/MathML rendering is defined in the corresponding
@@ -6936,7 +6936,7 @@ var temml = (function () {
     return true
   };
 
-  const mathmlBuilder$6 = (group, style) => {
+  const mathmlBuilder$7 = (group, style) => {
     const font = group.font;
     const newStyle = style.withFont(font);
     const mathGroup = buildGroup$1(group.body, newStyle);
@@ -7048,7 +7048,7 @@ var temml = (function () {
         body
       };
     },
-    mathmlBuilder: mathmlBuilder$6
+    mathmlBuilder: mathmlBuilder$7
   });
 
   // Old font changing functions
@@ -7075,7 +7075,7 @@ var temml = (function () {
         }
       };
     },
-    mathmlBuilder: mathmlBuilder$6
+    mathmlBuilder: mathmlBuilder$7
   });
 
   const stylArray = ["display", "text", "script", "scriptscript"];
@@ -7104,7 +7104,7 @@ var temml = (function () {
     return style;
   };
 
-  const mathmlBuilder$5 = (group, style) => {
+  const mathmlBuilder$6 = (group, style) => {
     style = adjustStyle(group.scriptLevel, style);
 
     // Chromium (wrongly) continues to shrink fractions beyond scriptscriptlevel.
@@ -7234,7 +7234,7 @@ var temml = (function () {
         barSize: null
       };
     },
-    mathmlBuilder: mathmlBuilder$5
+    mathmlBuilder: mathmlBuilder$6
   });
 
   // Infix generalized fractions -- these are not rendered directly, but replaced
@@ -7347,7 +7347,7 @@ var temml = (function () {
         scriptLevel
       };
     },
-    mathmlBuilder: mathmlBuilder$5
+    mathmlBuilder: mathmlBuilder$6
   });
 
   // \above is an infix fraction that also defines a fraction bar size.
@@ -7397,7 +7397,7 @@ var temml = (function () {
       };
     },
 
-    mathmlBuilder: mathmlBuilder$5
+    mathmlBuilder: mathmlBuilder$6
   });
 
   // \hbox is provided for compatibility with LaTeX functions that act on a box.
@@ -7427,7 +7427,7 @@ var temml = (function () {
     }
   });
 
-  const mathmlBuilder$4 = (group, style) => {
+  const mathmlBuilder$5 = (group, style) => {
     const accentNode = mathMLnode(group.label);
     accentNode.style["math-depth"] = 0;
     return new MathNode(group.isOver ? "mover" : "munder", [
@@ -7452,7 +7452,7 @@ var temml = (function () {
         base: args[0]
       };
     },
-    mathmlBuilder: mathmlBuilder$4
+    mathmlBuilder: mathmlBuilder$5
   });
 
   defineFunction({
@@ -7668,6 +7668,61 @@ var temml = (function () {
       node.depth = depth;
       return new MathNode("mtext", [node])
     }
+  });
+
+  // MathML Intent annotation.
+  //
+  // `\intent{<intent-expression>}{body}` sets the `intent` attribute on the body's MathML element;
+  // `\arg{<name>}{body}` sets the `arg` attribute. Both attributes are defined by MathML 4 Core
+  // (the "intent" annotation), so unlike \class/\style they need no `trust` and are allowed in
+  // strict mode.
+  //
+  // The official LaTeX names (\MathMLintent, \MathMLarg) and their short forms (\MMLintent, \MMLarg)
+  // are accepted as aliases — see latex3/latex2e#1836.
+  //
+  // Example:
+  //   \intent{additive-inverse($_1)}{-\arg{_1}{n}}
+  //   => <mrow intent="additive-inverse($_1)"><mo>−</mo><mi arg="_1">n</mi></mrow>
+
+  const handler = (attr) => ({ parser }, args) => {
+    const value = assertNodeType(args[0], "raw").string;
+    return {
+      type: "intent",
+      mode: parser.mode,
+      attr,
+      value,
+      body: ordargument(args[1])
+    };
+  };
+
+  const mathmlBuilder$4 = (group, style) => {
+    const element = buildExpressionRow(group.body, style);
+    element.setAttribute(group.attr, group.value);
+    return element;
+  };
+
+  defineFunction({
+    type: "intent",
+    names: ["\\intent", "\\MathMLintent", "\\MMLintent"],
+    props: {
+      numArgs: 2,
+      argTypes: ["raw", "original"],
+      allowedInText: true
+    },
+    handler: handler("intent"),
+    mathmlBuilder: mathmlBuilder$4
+  });
+
+  defineFunction({
+    type: "intent",
+    names: ["\\arg", "\\MathMLarg", "\\MMLarg"],
+    props: {
+      numArgs: 2,
+      argTypes: ["raw", "original"],
+      allowedInText: true
+    },
+    handler: handler("arg"),
+    mathmlBuilder: mathmlBuilder$4
   });
 
   // Horizontal spacing commands
@@ -8488,7 +8543,6 @@ var temml = (function () {
       "\\arctan",
       "\\arctg",
       "\\arcctg",
-      "\\arg",
       "\\ch",
       "\\cos",
       "\\cosec",

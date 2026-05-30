@@ -2408,6 +2408,24 @@ const test = () => {
   new Expect(build(wrapExpression, wrapSettings("="))[0].children.length).toBe(2)
   new Expect(build(r`x^{\textcolor{red}{-yz}}`)[0].children.length).toBe(2)
 
+  assertion = "MathML Intent: \\intent and \\arg set intent/arg attributes"
+  new Expect(temml.renderToString(r`\intent{additive-inverse($_1)}{-\arg{_1}{n}}`))
+    .toContain(`intent="additive-inverse($_1)"`)
+  new Expect(temml.renderToString(r`\intent{additive-inverse($_1)}{-\arg{_1}{n}}`))
+    .toContain(`arg="_1"`)
+  // attribute lands on the body's own element (here the fraction), not an extra wrapper
+  new Expect(temml.renderToString(r`\intent{ratio($_1,$_2)}{\frac{\arg{_1}{a}}{\arg{_2}{b}}}`))
+    .toContain(`<mfrac intent="ratio($_1,$_2)">`)
+
+  assertion = "MathML Intent: official \\MathML and short \\MML aliases work"
+  new Expect(temml.renderToString(r`\MathMLintent{f($_1)}{\MathMLarg{_1}{x}}`))
+    .toContain(`intent="f($_1)"`)
+  new Expect(temml.renderToString(r`\MMLintent{g($_1)}{\MMLarg{_1}{y}}`)).toContain(`arg="_1"`)
+
+  assertion = "MathML Intent: \\intent and \\arg work without trust and in strict mode"
+  new Expect(r`\intent{c}{x}`).toBuild(strictSettings())
+  new Expect(r`\arg{_1}{x}`).toBuild(strictSettings())
+
   console.log("Number of tests:    " + numTests)
   console.log("Number of failures: " + numFailures)
 }

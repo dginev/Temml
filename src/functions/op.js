@@ -216,7 +216,6 @@ defineFunction({
     "\\arctan",
     "\\arctg",
     "\\arcctg",
-    "\\arg",
     "\\ch",
     "\\cos",
     "\\cosec",
